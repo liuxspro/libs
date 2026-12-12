@@ -124,9 +124,10 @@ Deno.test("合并：ZIP 内 shp / shx / dbf 记录数一致，多边形为多个
   }, merged.shp);
 
   const entries = unzipSync(zip);
-  const shp = entries["初步调查3401002026001.shp"];
-  const shx = entries["初步调查3401002026001.shx"];
-  const dbf = entries["初步调查3401002026001.dbf"];
+  const prefix = "初步调查3401002026001/";
+  const shp = entries[`${prefix}初步调查3401002026001.shp`];
+  const shx = entries[`${prefix}初步调查3401002026001.shx`];
+  const dbf = entries[`${prefix}初步调查3401002026001.dbf`];
 
   // 只能有一条记录：shp / shx / dbf 一致
   assertEquals(num_records(shx), 1);

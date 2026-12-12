@@ -176,5 +176,6 @@ export function make_boundary_zip(
 ): Promise<Uint8Array> {
   const filename = `${stage}${fields.DKDM}`;
   shp.dbf = create_dbf(fields);
-  return shp.to_zip(filename);
+  // ZIP 内使用同名文件夹，便于解压后直接得到一个完整的 Shapefile 目录
+  return shp.to_zip(filename, filename);
 }

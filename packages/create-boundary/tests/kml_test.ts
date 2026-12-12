@@ -1,10 +1,5 @@
 import { join } from "jsr:@std/path";
-import {
-  assertEquals,
-  assertRejects,
-  assertStringIncludes,
-  assertThrows,
-} from "jsr:@std/assert";
+import { assertEquals, assertRejects, assertThrows } from "jsr:@std/assert";
 import { strToU8, unzipSync, zipSync } from "fflate";
 import { parse_kml_content } from "../src/source/kml.ts";
 import { get_polygon_from_kml_data } from "../src/utils.ts";
@@ -207,13 +202,18 @@ Deno.test("KML: 生成 ZIP 五件套", async () => {
     BZ: null,
   }, info.shp);
 
-  const names = Object.keys(unzipSync(zip)).sort();
+  const prefix = "初步调查3401002026001/";
+  const names = Object.keys(unzipSync(zip))
+    .filter((name) => !name.endsWith("/"))
+    .sort();
   assertEquals(names.length, 5);
+  for (const name of names) {
+    assertEquals(name.startsWith(prefix), true, `${name} 不在 ${prefix} 下`);
+  }
   for (const ext of ["cpg", "dbf", "prj", "shp", "shx"]) {
     assertEquals(
       names.some((name) => name.endsWith(`.${ext}`)),
       true,
     );
   }
-  assertStringIncludes(names[0], "初步调查3401002026001");
 });
